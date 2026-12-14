@@ -1,43 +1,49 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eee6f6">
-<title>Valentina Sofía | Mis XV Años</title>
+<meta name="theme-color" content="#eee5fa">
+<meta name="description" content="Una invitación especial para celebrar los XV años de Valentina Sofía.">
+<title>XV Años | Valentina Sofía</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --ivory: #fcf9ff;
-  --lavender: #eee5f7;
-  --lilac: #d8c5eb;
-  --purple: #a17dc2;
-  --violet: #80589f;
-  --deep: #53366f;
-  --dark: #382747;
-  --silver: #d9cce7;
+  --lavender: #c9b3e8;
+  --lavender-dark: #8f70b9;
+  --lavender-deep: #70528f;
+  --pale: #f8f3ff;
+  --cream: #fffdfd;
+  --ink: #554568;
+  --muted: #897b98;
+  --gold: #c5a66b;
   --white: #fff;
+  --shadow: 0 15px 45px rgba(91, 67, 123, .13);
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 20px;
+  scroll-padding-top: 75px;
 }
 
 body {
   font-family: 'Montserrat', sans-serif;
-  color: var(--dark);
-  background: var(--ivory);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 10% 10%, #fff 0%, transparent 38%),
+    radial-gradient(ellipse at 90% 35%, #e8daf8 0%, transparent 42%),
+    linear-gradient(180deg, #f8f3ff, #eee5fa 45%, #fffafd);
   overflow-x: hidden;
 }
 
@@ -45,724 +51,928 @@ button, a {
   -webkit-tap-highlight-color: transparent;
 }
 
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
 button {
-  font-family: inherit;
+  font: inherit;
 }
 
-::selection {
-  background: var(--violet);
-  color: white;
+img {
+  display: block;
+  max-width: 100%;
 }
 
-/* FONDO GENERAL */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 10% 10%,#e5d6f3 0%,transparent 42%),
-    radial-gradient(ellipse at 90% 90%,#eadcf5 0%,transparent 40%),
-    #faf7fd;
+.serif {
+  font-family: 'Cormorant Garamond', serif;
 }
 
-/* BRILLO */
-
-.progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0;
-  background: linear-gradient(90deg,#e7d6f8,#9872bd,#fff,#9872bd);
-  box-shadow: 0 0 12px #b18bd4;
-  z-index: 1000;
+.script {
+  font-family: 'Great Vibes', cursive;
 }
 
-.sparkles {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.sparkle {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: white;
-  border-radius: 50%;
-  box-shadow: 0 0 7px 2px #c7a5e9;
-  animation: twinkle var(--speed) ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  0%,100% {opacity:.15;transform:scale(.5)}
-  50% {opacity:1;transform:scale(1.7)}
-}
-
-@keyframes float {
-  0%,100% {transform:translateY(0) rotate(-5deg)}
-  50% {transform:translateY(-18px) rotate(7deg)}
-}
-
-@keyframes glow {
-  0%,100% {opacity:.45}
-  50% {opacity:1}
-}
-
-/* MARIPOSAS PNG */
-
-.butterfly {
-  position: absolute;
-  width: 110px;
-  height: auto;
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 2;
-  filter: drop-shadow(0 5px 12px #8966ae55);
-  animation: float 7s ease-in-out infinite;
-}
-
-.butterfly-small {
-  width: 65px;
-  animation-duration: 8s;
-}
-
-.butterfly-large {
-  width: 145px;
-  animation-duration: 9s;
-}
-
-.butterfly-hero {
-  top: 12%;
-  right: -15px;
-}
-
-.butterfly-hero-left {
-  bottom: 14%;
-  left: -25px;
-  animation-delay: -3s;
-}
-
-.butterfly-intro {
-  top: 12%;
-  left: -18px;
-}
-
-.butterfly-gallery {
-  bottom: 8%;
-  right: -15px;
-}
-
-/* GENERAL */
-
-section {
+.section {
   position: relative;
-  padding: 95px 22px;
+  padding: 105px 22px;
   overflow: hidden;
 }
 
 .container {
-  max-width: 680px;
-  width: 100%;
+  width: min(100%, 1050px);
   margin: auto;
-  text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
 .eyebrow {
-  font-size: 10px;
-  letter-spacing: 4px;
+  color: var(--lavender-dark);
+  font-size: .67rem;
+  letter-spacing: .28em;
   text-transform: uppercase;
-  color: var(--violet);
   font-weight: 600;
+  margin-bottom: 17px;
 }
 
-.title {
-  font-family: 'Cormorant Garamond',serif;
-  font-weight: 400;
-  font-size: clamp(38px,9vw,58px);
-  color: var(--deep);
-  margin: 15px 0;
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.7rem, 7vw, 4.7rem);
+  line-height: 1;
+  font-weight: 500;
+  color: var(--lavender-deep);
 }
 
-.script {
-  font-family: 'Great Vibes',cursive;
-  color: var(--violet);
+.section-subtitle {
+  font-size: .78rem;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-top: 16px;
+  letter-spacing: .04em;
+}
+
+.center {
+  text-align: center;
+}
+
+.divider {
+  width: 75px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 25px auto;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+/* DECORACIÓN */
+
+.sparkle {
+  position: absolute;
+  color: white;
+  pointer-events: none;
+  opacity: .8;
+  animation: twinkle 3s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: .25; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.butterfly {
+  position: absolute;
+  width: 115px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 8px 12px rgba(112, 82, 143, .15));
+  animation: butterflyFloat 7s ease-in-out infinite;
+}
+
+.butterfly-small {
+  width: 75px;
+}
+
+.butterfly-large {
+  width: 160px;
+}
+
+@keyframes butterflyFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-17px) rotate(5deg); }
 }
 
 .ornament {
+  width: 100%;
+  height: 30px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 15px;
-  margin: 22px auto;
-  color: #a78ac3;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  opacity: .85;
 }
 
 .ornament::before,
 .ornament::after {
   content: "";
+  width: 55px;
   height: 1px;
-  width: 65px;
-  background: linear-gradient(90deg,transparent,#b99dcc);
+  background: linear-gradient(90deg, transparent, var(--gold));
 }
 
 .ornament::after {
-  background: linear-gradient(90deg,#b99dcc,transparent);
+  transform: rotate(180deg);
 }
 
-.description {
-  font-family: 'Cormorant Garamond',serif;
-  font-size: 22px;
-  line-height: 1.8;
-  color: #695478;
-  max-width: 510px;
-  margin: 20px auto;
-}
+/* NAVEGACIÓN */
 
-/* FOTOS */
-
-.photo-frame {
-  position: relative;
-  padding: 10px;
-  margin: 30px auto;
-  max-width: 390px;
-  background: linear-gradient(140deg,#fff,#d6c3e8,#fff,#e6d9f0);
-  border: 1px solid #d4c2e3;
-  box-shadow:
-    0 12px 35px #74548c24,
-    inset 0 0 0 2px white;
-}
-
-.photo-frame::before {
-  content: "✧";
-  position: absolute;
-  z-index: 3;
-  top: -15px;
-  right: -11px;
-  color: #ad8bc9;
-  font-size: 26px;
-  text-shadow: 0 0 10px white;
-}
-
-.photo-frame img {
-  display: block;
-  width: 100%;
-  height: 440px;
-  object-fit: cover;
-  object-position: center;
-}
-
-.photo-fallback {
-  min-height: 300px;
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 10px;
-  color: #80639b;
-  background:
-    radial-gradient(circle at center,#fff9,transparent 60%),
-    linear-gradient(140deg,#eadff4,#cbb6df,#e8def2);
-  font-family: 'Cormorant Garamond',serif;
-  font-size: 23px;
+  align-items: center;
+  z-index: 100;
+  background: rgba(250, 246, 255, .82);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(180, 151, 216, .2);
+  transition: .3s;
 }
 
-.photo-fallback small {
-  font-family: 'Montserrat',sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
+.topbar a {
+  font-size: .63rem;
+  letter-spacing: .14em;
   text-transform: uppercase;
+  color: var(--lavender-deep);
+  padding: 10px 12px;
 }
 
-.photo-frame .photo-fallback {
-  min-height: 440px;
+.topbar a:hover {
+  color: var(--gold);
+}
+
+.progress {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #b99cde, #e7c8e8, #c5a66b);
+  z-index: 101;
 }
 
 /* PORTADA */
 
 .hero {
   min-height: 100svh;
-  min-height: 100vh;
-  padding: 75px 22px;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  padding: 95px 20px 65px;
+  position: relative;
   background:
-    radial-gradient(ellipse at center,#fff 0%,#ffffff99 35%,transparent 75%),
-    linear-gradient(145deg,#eee3f7,#d8c4ea,#f7f0fb);
+    linear-gradient(180deg, rgba(80, 56, 107, .10), rgba(75, 51, 103, .48)),
+    url("assets/portada.jpg") center 38% / cover no-repeat,
+    linear-gradient(135deg, #e9dcf8, #bda5dc);
+  color: white;
 }
 
 .hero::before {
   content: "";
   position: absolute;
-  inset: 17px;
-  border: 1px solid #fff;
-  outline: 1px solid #bda4d1;
-  outline-offset: 5px;
-  border-radius: 220px 220px 8px 8px;
+  inset: 15px;
+  border: 1px solid rgba(255,255,255,.65);
+  outline: 1px solid rgba(255,255,255,.25);
+  outline-offset: 6px;
   pointer-events: none;
 }
 
 .hero::after {
-  content: "✧";
+  content: "";
   position: absolute;
-  bottom: 8%;
-  left: 12%;
-  font-size: 45px;
-  color: white;
-  text-shadow: 0 0 20px #a47fc5;
-  animation: glow 3s infinite;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(40,25,58,.08), rgba(40,25,58,.35));
 }
 
 .hero-content {
-  max-width: 560px;
-  width: 100%;
   position: relative;
-  z-index: 3;
-  text-align: center;
+  z-index: 2;
+  width: min(100%, 700px);
 }
 
-.hero-label {
-  font-size: 10px;
-  letter-spacing: 5px;
+.hero-kicker {
+  font-size: .7rem;
+  letter-spacing: .38em;
   text-transform: uppercase;
-  color: var(--deep);
+  margin-bottom: 25px;
 }
 
 .hero-xv {
-  font-family: 'Cormorant Garamond',serif;
-  font-size: clamp(115px,30vw,190px);
-  line-height: .95;
-  color: #9b76b9;
-  font-weight: 300;
-  text-shadow: 0 5px 30px #fff;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(5.5rem, 19vw, 11rem);
+  line-height: .8;
+  font-weight: 400;
+  text-shadow: 0 5px 25px rgba(0,0,0,.12);
 }
 
 .hero-name {
-  font-family: 'Great Vibes',cursive;
-  font-size: clamp(55px,13vw,90px);
-  color: #704a94;
-  line-height: 1.25;
-  text-shadow: 0 4px 20px white;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.4rem, 10vw, 6.8rem);
+  margin-top: 24px;
+  line-height: 1.1;
+  text-shadow: 0 4px 15px rgba(0,0,0,.15);
 }
 
-.hero-subtitle {
-  font-family: 'Cormorant Garamond',serif;
-  font-size: 20px;
-  letter-spacing: 5px;
-  color: var(--deep);
+.hero-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  letter-spacing: .15em;
+  margin-top: 20px;
+}
+
+.hero-line {
+  height: 1px;
+  width: 100px;
+  background: rgba(255,255,255,.8);
+  margin: 27px auto;
 }
 
 .hero-date {
-  margin-top: 30px;
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: var(--deep);
+  letter-spacing: .23em;
+  text-transform: uppercase;
+  font-size: .72rem;
 }
 
-.enter-button {
-  display: inline-block;
-  margin-top: 40px;
-  padding: 16px 32px;
-  border-radius: 50px;
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  z-index: 3;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: .6rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
   color: white;
-  background: linear-gradient(110deg,#b497ce,#79519c,#b497ce);
-  background-size: 200%;
-  border: 1px solid #ffffffaa;
-  box-shadow: 0 7px 25px #70508e55;
-  text-decoration: none;
-  font-size: 10px;
-  letter-spacing: 2px;
-  transition: .35s;
+  animation: hint 2s infinite;
 }
 
-.enter-button:hover {
-  background-position: right;
-  transform: translateY(-4px);
+@keyframes hint {
+  0%,100% { transform: translate(-50%,0); }
+  50% { transform: translate(-50%,8px); }
 }
 
-/* INTRODUCCION */
+/* INTRO */
 
 .intro {
-  background:
-    radial-gradient(ellipse at 50% 50%,white 0%,transparent 75%),
-    linear-gradient(180deg,#faf7fd,#eee4f6);
+  background: rgba(255,255,255,.42);
+  text-align: center;
 }
 
-.intro .script {
-  font-size: 43px;
+.intro-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 65px;
+  align-items: center;
+  max-width: 900px;
+  margin: 45px auto 0;
+}
+
+.photo-frame {
+  position: relative;
+  padding: 12px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid #e4d4f5;
+  box-shadow: var(--shadow);
+}
+
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(197,166,107,.6);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.photo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #e7d9f5;
+}
+
+.photo-fallback {
+  position: absolute;
+  inset: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(145deg, #e9ddf8, #cbb7e6);
+  color: #73588e;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+}
+
+.intro-copy {
+  text-align: left;
+}
+
+.intro-copy .script {
+  color: var(--lavender-dark);
+  font-size: 3.4rem;
+  margin-bottom: 5px;
+}
+
+.intro-copy h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 4.3rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.intro-copy p {
+  font-size: .82rem;
+  line-height: 2.1;
+  color: var(--muted);
+  margin-top: 22px;
 }
 
 /* FAMILIA */
 
 .family {
-  background: linear-gradient(145deg,#e4d7f0,#f9f6fc,#e8ddf3);
+  background: linear-gradient(135deg, #eee5fa, #f9f5ff);
+  text-align: center;
+}
+
+.family-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  max-width: 700px;
+  margin: 50px auto 0;
 }
 
 .family-card {
+  padding: 35px 20px;
+  background: rgba(255,255,255,.58);
+  border: 1px solid rgba(197,166,107,.4);
+  box-shadow: 0 10px 30px rgba(91,67,123,.06);
+}
+
+.family-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: var(--lavender-deep);
+}
+
+.family-card p {
+  font-size: .78rem;
+  line-height: 2;
+}
+
+/* FECHA Y HORARIOS */
+
+.schedule {
+  background: rgba(255,255,255,.65);
+  text-align: center;
+}
+
+.schedule-date {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--lavender-deep);
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  margin: 25px 0 12px;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  max-width: 800px;
+  margin: 50px auto 0;
+}
+
+.schedule-card {
+  padding: 35px 25px;
+  background: linear-gradient(145deg, #fff, #f2eafa);
+  border: 1px solid #dfcfee;
+  box-shadow: var(--shadow);
   position: relative;
-  max-width: 480px;
-  margin: 35px auto;
-  padding: 36px 20px;
-  background: #ffffffb8;
-  border: 1px solid #d2bee3;
-  outline: 1px solid #fff;
-  outline-offset: -7px;
-  box-shadow: 0 12px 35px #70518d20;
 }
 
-.family-card::before,
-.family-card::after {
-  content: "✧";
+.schedule-card::before {
+  content: "";
   position: absolute;
-  color: #a88ac5;
-  font-size: 25px;
+  inset: 8px;
+  border: 1px solid rgba(197,166,107,.5);
+  pointer-events: none;
 }
 
-.family-card::before {
-  top: 12px;
-  left: 15px;
+.schedule-icon {
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 15px;
 }
 
-.family-card::after {
-  bottom: 12px;
-  right: 15px;
+.schedule-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--lavender-deep);
+  font-weight: 500;
 }
 
-.family-label {
-  font-family: 'Cormorant Garamond',serif;
-  font-size: 27px;
-  color: var(--violet);
-  margin-bottom: 10px;
+.schedule-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.3rem;
+  color: var(--gold);
+  margin: 12px 0;
 }
 
-.family-names {
-  font-family: 'Cormorant Garamond',serif;
-  font-size: 23px;
-  line-height: 1.6;
-  color: var(--dark);
+.schedule-card p {
+  font-size: .75rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.schedule-card .address {
+  margin-top: 12px;
+  font-size: .69rem;
 }
 
 /* CUENTA REGRESIVA */
 
-.countdown-section {
-  background:
-    radial-gradient(ellipse at center,#fff9,transparent 70%),
-    linear-gradient(145deg,#cdb7e1,#ede3f5,#d8c7e8);
-}
-
 .countdown {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 10px;
-  max-width: 500px;
-  margin: 35px auto;
-}
-
-.time-box {
-  padding: 19px 4px;
-  background: #ffffffc9;
-  border: 1px solid white;
-  outline: 1px solid #c6addb;
-  outline-offset: -5px;
-  box-shadow: 0 8px 20px #68468b22;
-}
-
-.time-box span {
-  display: block;
-  font-family: 'Cormorant Garamond',serif;
-  font-size: clamp(30px,8vw,45px);
-  color: var(--deep);
-}
-
-.time-box small {
-  display: block;
-  margin-top: 4px;
-  text-transform: uppercase;
-  font-size: 8px;
-  letter-spacing: 1px;
-}
-
-/* EVENTOS */
-
-.event {
-  background: linear-gradient(180deg,#faf7fc,#eee4f6);
-}
-
-.event-card {
-  max-width: 480px;
-  margin: 25px auto;
-  padding: 32px 18px;
-  background: #ffffffc9;
-  border: 1px solid #d4c1e4;
-  box-shadow: 0 10px 28px #6d4b8820;
-  position: relative;
-}
-
-.event-icon {
-  font-size: 27px;
-  color: var(--purple);
-}
-
-.event-card h3 {
-  font-family: 'Cormorant Garamond',serif;
-  font-size: 29px;
-  font-weight: 400;
-  color: var(--violet);
-  margin-top: 10px;
-}
-
-.event-card p {
-  font-size: 12px;
-  line-height: 2;
-  margin-top: 12px;
-}
-
-.map-button {
-  display: inline-block;
-  margin-top: 17px;
-  color: var(--violet);
-  border-bottom: 1px solid;
-  text-decoration: none;
-  padding-bottom: 4px;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-/* GALERIA */
-
-.gallery {
-  background: linear-gradient(145deg,#e8def2,#faf7fd);
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  max-width: 550px;
-  margin: 35px auto;
-}
-
-.gallery-grid .photo-frame {
-  width: 100%;
-  margin: 0;
-  padding: 6px;
-}
-
-.gallery-grid .photo-frame img {
-  height: 230px;
-}
-
-.gallery-grid .photo-frame.tall {
-  grid-row: span 2;
-}
-
-.gallery-grid .photo-frame.tall img {
-  height: 475px;
-}
-
-.gallery-grid .photo-fallback {
-  min-height: 230px;
-}
-
-.gallery-grid .tall .photo-fallback {
-  min-height: 475px;
-}
-
-/* VESTIMENTA */
-
-.dress {
-  background: linear-gradient(160deg,#faf7fc,#e8def2,#f9f5fc);
-}
-
-.swatches {
-  display: flex;
-  justify-content: center;
-  gap: 13px;
-  margin: 28px 0;
-}
-
-.swatch {
-  width: 45px;
-  height: 45px;
-  border: 3px solid white;
-  border-radius: 50%;
-  box-shadow: 0 3px 12px #49315933;
-}
-
-/* REGALOS */
-
-.gifts {
-  background: linear-gradient(135deg,#e7dcf2,#faf7fc);
-}
-
-.gift-button {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 16px 32px;
-  color: white;
-  border: 1px solid #fff9;
-  border-radius: 50px;
-  background: linear-gradient(110deg,#b497ce,#79519c);
-  box-shadow: 0 8px 24px #72508d44;
-  cursor: pointer;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.gift-details {
-  display: none;
-  max-width: 450px;
-  margin: 25px auto 0;
-  padding: 28px 18px;
-  background: white;
-  border: 1px dashed #a88ac5;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.gift-details.active {
-  display: block;
-  animation: appear .5s ease;
-}
-
-@keyframes appear {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
-}
-
-/* CONFIRMACION */
-
-.rsvp {
   background:
-    radial-gradient(ellipse at center,#ffffffbb,transparent 70%),
-    linear-gradient(145deg,#d5c1e7,#f1e9f8,#d9c9e9);
-}
-
-.rsvp-button {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 17px 35px;
-  background: linear-gradient(110deg,#ad8bc9,#70488f);
-  border: 1px solid white;
-  border-radius: 50px;
-  box-shadow: 0 9px 26px #68458c55;
-  text-decoration: none;
-  color: white;
-  font-size: 11px;
-  letter-spacing: 1px;
-  transition: .3s;
-}
-
-.rsvp-button:hover {
-  transform: translateY(-4px);
-}
-
-/* FOOTER */
-
-footer {
-  padding: 65px 20px;
-  background: linear-gradient(145deg,#62437e,#422955);
+    linear-gradient(rgba(86,64,117,.78), rgba(86,64,117,.84)),
+    url("assets/portada.jpg") center / cover;
   color: white;
   text-align: center;
 }
 
-footer .script {
-  font-size: 55px;
-  color: #eadcf5;
+.countdown .eyebrow,
+.countdown .section-title,
+.countdown .section-subtitle {
+  color: white;
 }
 
-footer p {
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  max-width: 680px;
+  margin: 45px auto 0;
+}
+
+.count-box {
+  padding: 25px 10px;
+  border: 1px solid rgba(255,255,255,.55);
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(8px);
+}
+
+.count-number {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.3rem, 7vw, 4rem);
+  line-height: 1;
+}
+
+.count-label {
+  display: block;
+  font-size: .58rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
   margin-top: 12px;
-  font-size: 9px;
-  letter-spacing: 3px;
 }
 
-/* MUSICA */
+/* MAPA */
+
+.location {
+  background: linear-gradient(180deg, #f9f5ff, #eee5fa);
+  text-align: center;
+}
+
+.location-card {
+  max-width: 900px;
+  margin: 45px auto 0;
+  padding: 13px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid #dfcfee;
+  box-shadow: var(--shadow);
+}
+
+.map-frame {
+  width: 100%;
+  height: 430px;
+  border: 0;
+  display: block;
+  background: #e9e0f4;
+}
+
+.location-details {
+  padding: 30px 20px 22px;
+}
+
+.location-details h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  color: var(--lavender-deep);
+  font-weight: 500;
+}
+
+.location-details p {
+  font-size: .76rem;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-top: 8px;
+}
+
+.location-note {
+  font-size: .65rem !important;
+  letter-spacing: .04em;
+  color: var(--gold) !important;
+}
+
+.map-button, .action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 14px 24px;
+  background: var(--lavender-dark);
+  color: white;
+  border: 1px solid var(--lavender-dark);
+  font-size: .65rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.map-button:hover, .action-button:hover {
+  background: var(--lavender-deep);
+  transform: translateY(-2px);
+}
+
+/* GALERÍA */
+
+.gallery {
+  background: rgba(255,255,255,.55);
+  text-align: center;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 45px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  background: #e5d7f3;
+  border: 7px solid white;
+  box-shadow: 0 8px 25px rgba(91,67,123,.12);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: transform .8s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-item .photo-fallback {
+  inset: 0;
+  font-size: 1.25rem;
+}
+
+/* DRESS CODE */
+
+.dress {
+  text-align: center;
+  background: linear-gradient(140deg, #eee5fa, #fffafd);
+}
+
+.dress-card {
+  max-width: 620px;
+  margin: 45px auto 0;
+  padding: 45px 25px;
+  background: rgba(255,255,255,.7);
+  border: 1px solid #dfcfee;
+  box-shadow: var(--shadow);
+}
+
+.dress-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--lavender-deep);
+}
+
+.dress-card p {
+  font-size: .78rem;
+  line-height: 2;
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.color-dots {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  margin: 25px 0 15px;
+}
+
+.color-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,.13);
+}
+
+.dot-lavender { background: #bda4dd; }
+.dot-purple { background: #8060a4; }
+.dot-wine { background: #653c64; }
+.dot-silver { background: #d8d5df; }
+
+/* REGALOS */
+
+.gifts {
+  text-align: center;
+  background: rgba(255,255,255,.6);
+}
+
+.gift-card {
+  max-width: 650px;
+  margin: 40px auto 0;
+  padding: 35px;
+  border: 1px solid #dfcfee;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.gift-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--lavender-deep);
+}
+
+.gift-card p {
+  font-size: .77rem;
+  line-height: 2;
+  color: var(--muted);
+  margin-top: 13px;
+}
+
+.gift-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-top: 12px;
+}
+
+/* RSVP */
+
+.rsvp {
+  text-align: center;
+  color: white;
+  background:
+    linear-gradient(rgba(91,67,123,.85), rgba(91,67,123,.9)),
+    url("assets/portada.jpg") center / cover;
+}
+
+.rsvp .section-title,
+.rsvp .eyebrow,
+.rsvp .section-subtitle {
+  color: white;
+}
+
+.rsvp-box {
+  max-width: 650px;
+  margin: 40px auto 0;
+  padding: 35px 25px;
+  border: 1px solid rgba(255,255,255,.5);
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(8px);
+}
+
+.rsvp-box p {
+  font-size: .8rem;
+  line-height: 2;
+}
+
+.rsvp-box input {
+  width: 100%;
+  max-width: 400px;
+  padding: 14px;
+  margin-top: 20px;
+  border: 1px solid rgba(255,255,255,.65);
+  background: rgba(255,255,255,.92);
+  color: var(--ink);
+  outline: none;
+  font: inherit;
+  font-size: .8rem;
+}
+
+.rsvp-box button {
+  display: block;
+  margin: 15px auto 0;
+  padding: 14px 25px;
+  background: white;
+  border: 0;
+  color: var(--lavender-deep);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-size: .65rem;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 55px 20px;
+  text-align: center;
+  background: #eee5fa;
+}
+
+.footer .script {
+  font-size: 3rem;
+  color: var(--lavender-deep);
+}
+
+.footer p {
+  font-size: .62rem;
+  letter-spacing: .14em;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.footer-brand {
+  margin-top: 25px;
+  font-size: .58rem !important;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--lavender-dark) !important;
+}
+
+/* MÚSICA */
 
 .music-button {
   position: fixed;
   bottom: 22px;
   right: 20px;
-  width: 51px;
-  height: 51px;
+  z-index: 110;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  border: 1px solid white;
+  border: 1px solid rgba(255,255,255,.7);
+  background: var(--lavender-dark);
   color: white;
-  background: linear-gradient(135deg,#b398ce,#79519b);
-  box-shadow: 0 5px 20px #68458c55;
-  z-index: 100;
+  box-shadow: 0 6px 20px rgba(91,67,123,.25);
   cursor: pointer;
-  font-size: 20px;
+  font-size: 1.1rem;
+  transition: .3s;
+}
+
+.music-button:hover {
+  transform: scale(1.08);
 }
 
 .music-button.playing {
-  animation: glow 2s infinite;
+  animation: musicPulse 2s infinite;
 }
 
-/* ENTRADAS: SIN OCULTAR CONTENIDO */
-
-.reveal {
-  opacity: 1;
-  transform: none;
+@keyframes musicPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(143,112,185,.35); }
+  50% { box-shadow: 0 0 0 9px rgba(143,112,185,0); }
 }
 
-.js-motion .reveal {
-  animation: appear .9s ease both;
+/* ANIMACIONES DE ENTRADA: nunca ocultan el contenido */
+
+.animate-in {
+  animation: appear .8s ease both;
 }
 
-@media(max-width:420px) {
-  section {
-    padding: 78px 17px;
+@keyframes appear {
+  from { opacity: .35; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .topbar {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 0 5px;
   }
 
-  .hero::before {
-    inset: 14px;
+  .topbar a {
+    white-space: nowrap;
+    padding: 10px 9px;
+    font-size: .55rem;
   }
 
-  .countdown {
-    gap: 6px;
+  .section {
+    padding: 80px 18px;
   }
 
-  .time-box {
-    padding: 14px 2px;
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    max-width: 450px;
+  }
+
+  .intro-copy {
+    text-align: center;
+  }
+
+  .intro-copy p {
+    text-align: center;
+  }
+
+  .family-grid, .schedule-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .countdown-grid {
+    gap: 8px;
+  }
+
+  .count-box {
+    padding: 20px 5px;
+  }
+
+  .count-label {
+    font-size: .48rem;
+    letter-spacing: .1em;
   }
 
   .gallery-grid {
-    gap: 9px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
-  .gallery-grid .photo-frame img {
-    height: 190px;
+  .gallery-item img {
+    height: 230px;
   }
 
-  .gallery-grid .photo-frame.tall img {
-    height: 390px;
-  }
-
-  .gallery-grid .photo-fallback {
-    min-height: 190px;
-  }
-
-  .gallery-grid .tall .photo-fallback {
-    min-height: 390px;
+  .map-frame {
+    height: 340px;
   }
 
   .butterfly-large {
-    width: 105px;
+    width: 110px;
+  }
+
+  .butterfly-small {
+    width: 55px;
   }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+@media (max-width: 390px) {
+  .gallery-item img {
+    height: 190px;
+  }
+
+  .hero-kicker {
+    letter-spacing: .2em;
+  }
+
+  .hero-date {
+    letter-spacing: .12em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -770,314 +980,484 @@ footer p {
 
 <body>
 
+<nav class="topbar">
+  <a href="#inicio">Inicio</a>
+  <a href="#familia">Familia</a>
+  <a href="#fecha">Fecha</a>
+  <a href="#ubicacion">Ubicación</a>
+  <a href="#galeria">Galería</a>
+  <a href="#regalos">Regalos</a>
+  <a href="#confirmacion">Confirmación</a>
+</nav>
+
 <div class="progress" id="progress"></div>
-<div class="sparkles" id="sparkles"></div>
 
-<!-- MARIPOSAS DECORATIVAS -->
+<!-- PORTADA -->
 
-<img src="assets/mariposas.png" class="butterfly butterfly-large butterfly-hero" alt="" aria-hidden="true">
-<img src="assets/mariposas.png" class="butterfly butterfly-small butterfly-hero-left" alt="" aria-hidden="true">
-
-<!-- MUSICA -->
-
-<audio id="music" loop preload="none">
-  <source src="assets/musica.mp3" type="audio/mpeg">
-</audio>
-
-<button class="music-button" id="musicButton" type="button" aria-label="Reproducir música">♫</button>
-
-<!-- 01 PORTADA -->
-
-<section class="hero" id="inicio">
-
-  <div class="hero-content">
-
-    <p class="hero-label">Una noche para recordar</p>
-
-    <div class="ornament">✧</div>
-
+<header class="hero" id="inicio">
+  <div class="hero-content animate-in">
+    <p class="hero-kicker">Una noche para recordar</p>
     <div class="hero-xv">XV</div>
-
     <h1 class="hero-name">Valentina Sofía</h1>
-
-    <p class="hero-subtitle">MIS QUINCE AÑOS</p>
-
-    <div class="ornament">❀</div>
-
-    <p class="hero-date">15 · MAYO · 2027</p>
-
-    <a href="#bienvenida" class="enter-button">
-      DESCUBRIR INVITACIÓN ✧
-    </a>
-
+    <div class="hero-line"></div>
+    <p class="hero-caption">Mis quince años</p>
+    <p class="hero-date">15 · Mayo · 2027</p>
   </div>
 
+  <span class="scroll-hint">Desliza para descubrir ↓</span>
+  <img src="assets/mariposas.png" class="butterfly butterfly-small" style="top:14%;left:8%" alt="">
+  <img src="assets/mariposas.png" class="butterfly butterfly-large" style="bottom:15%;right:5%;animation-delay:1s" alt="">
+</header>
+
+<!-- BIENVENIDA -->
+
+<section class="section intro" id="bienvenida">
+  <div class="container">
+    <p class="eyebrow">Con mucha ilusión</p>
+    <h2 class="section-title">Una celebración especial</h2>
+    <div class="divider"></div>
+
+    <div class="intro-grid">
+      <div class="photo-frame">
+        <img src="assets/valentina.jpg" alt="Retrato de Valentina"
+             onload="this.nextElementSibling.style.display='none'"
+             onerror="this.style.display='none'">
+        <div class="photo-fallback">Fotografía de Valentina</div>
+      </div>
+
+      <div class="intro-copy">
+        <p class="script">Con cariño,</p>
+        <h2>Valentina<br>Sofía</h2>
+        <p>
+          Hay momentos que merecen convertirse en recuerdos para siempre.
+          Hoy quiero compartir contigo una noche llena de alegría, ilusión,
+          magia y momentos inolvidables.
+        </p>
+        <p>
+          Me encantaría que formaras parte de esta celebración tan especial.
+        </p>
+      </div>
+    </div>
+  </div>
+  <img src="assets/mariposas.png" class="butterfly butterfly-small" style="bottom:7%;right:5%" alt="">
 </section>
 
-<!-- 02 BIENVENIDA -->
+<!-- FAMILIA -->
 
-<section class="intro" id="bienvenida">
-
-  <img src="assets/mariposas.png" class="butterfly butterfly-small butterfly-intro" alt="" aria-hidden="true">
-
-  <div class="container reveal">
-
-    <p class="eyebrow">Un día muy especial</p>
-
-    <h2 class="title">Una noche mágica</h2>
-
-    <div class="ornament">✧</div>
-
-    <p class="description">
-      Hay momentos que se quedan guardados para siempre.
-      Hoy comienza una nueva etapa llena de ilusiones,
-      sueños y recuerdos por crear.
-      Me encantaría compartir esta noche tan especial contigo.
+<section class="section family" id="familia">
+  <div class="container center">
+    <p class="eyebrow">Con la bendición de Dios</p>
+    <h2 class="section-title">Mi familia</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      Con amor y gratitud, mis padres y padrinos tienen el honor
+      de invitarte a compartir esta ocasión.
     </p>
 
-    <div class="photo-frame">
-      <img src="assets/valentina.jpg"
-           alt="Fotografía de Valentina"
-           onerror="this.style.display='none'">
-      <div class="photo-fallback">
-        ♡
-        <span>Valentina Sofía</span>
-        <small>Fotografía de presentación</small>
+    <div class="family-grid">
+      <div class="family-card">
+        <h3>Mis padres</h3>
+        <p>Patricia García</p>
+        <p>Roberto Mendoza</p>
+      </div>
+
+      <div class="family-card">
+        <h3>Mis padrinos</h3>
+        <p>Mariana Torres</p>
+        <p>Carlos Herrera</p>
       </div>
     </div>
+  </div>
+  <img src="assets/mariposas.png" class="butterfly butterfly-small" style="top:12%;right:7%" alt="">
+</section>
 
-    <p class="script" style="font-size:45px">
-      Con cariño, Valentina
+<!-- FECHA Y HORARIOS: ANTES DE LA CUENTA REGRESIVA -->
+
+<section class="section schedule" id="fecha">
+  <div class="container center">
+    <p class="eyebrow">Reserva esta fecha</p>
+    <h2 class="section-title">El gran día</h2>
+
+    <p class="schedule-date">Sábado 15 de mayo de 2027</p>
+    <div class="ornament">✦</div>
+    <p class="section-subtitle">
+      Una tarde y una noche para celebrar juntos.
     </p>
 
-  </div>
-</section>
+    <div class="schedule-grid">
+      <article class="schedule-card">
+        <div class="schedule-icon">✧</div>
+        <h3>Ceremonia religiosa</h3>
+        <div class="schedule-time">5:00 p. m.</div>
+        <p>Parroquia de San José</p>
+        <p class="address">
+          Dirección de demostración:<br>
+          Av. Constelación #240,<br>
+          Col. Real.
+        </p>
+      </article>
 
-<!-- 03 FAMILIA -->
-
-<section class="family">
-
-  <div class="container reveal">
-
-    <p class="eyebrow">Con la bendición de</p>
-
-    <h2 class="title">Mi familia</h2>
-
-    <div class="ornament">❀</div>
-
-    <div class="family-card">
-
-      <p class="family-label">Mis papás</p>
-
-      <p class="family-names">
-        Patricia García
-        <br>&
-        <br>Roberto Mendoza
-      </p>
-
-      <div class="ornament">✧</div>
-
-      <p class="family-label">Mis padrinos de honor</p>
-
-      <p class="family-names">
-        Mariana Torres
-        <br>&
-        <br>Carlos Herrera
-      </p>
-
+      <article class="schedule-card">
+        <div class="schedule-icon">✧</div>
+        <h3>Recepción</h3>
+        <div class="schedule-time">7:30 p. m.</div>
+        <p>Salón Jardín Cristal</p>
+        <p class="address">
+          Av. Constelación #240,<br>
+          Col. Real.<br>
+          Dirección ficticia para portafolio.
+        </p>
+      </article>
     </div>
-
   </div>
 </section>
 
-<!-- 04 CUENTA REGRESIVA -->
+<!-- CUENTA REGRESIVA -->
 
-<section class="countdown-section">
-
-  <div class="container reveal">
-
-    <p class="eyebrow">La espera está por terminar</p>
-
-    <h2 class="title">Cuenta regresiva</h2>
-
-    <p class="description">
-      Cada segundo nos acerca a una noche inolvidable.
+<section class="section countdown" id="cuenta">
+  <div class="container center">
+    <p class="eyebrow">La espera comienza</p>
+    <h2 class="section-title">Cuenta regresiva</h2>
+    <p class="section-subtitle">
+      Cada día nos acerca a una noche inolvidable.
     </p>
 
-    <div class="countdown">
-
-      <div class="time-box">
-        <span id="dias">00</span>
-        <small>Días</small>
+    <div class="countdown-grid">
+      <div class="count-box">
+        <span class="count-number" id="days">000</span>
+        <span class="count-label">Días</span>
       </div>
-
-      <div class="time-box">
-        <span id="horas">00</span>
-        <small>Horas</small>
+      <div class="count-box">
+        <span class="count-number" id="hours">00</span>
+        <span class="count-label">Horas</span>
       </div>
-
-      <div class="time-box">
-        <span id="minutos">00</span>
-        <small>Minutos</small>
+      <div class="count-box">
+        <span class="count-number" id="minutes">00</span>
+        <span class="count-label">Minutos</span>
       </div>
-
-      <div class="time-box">
-        <span id="segundos">00</span>
-        <small>Segundos</small>
+      <div class="count-box">
+        <span class="count-number" id="seconds">00</span>
+        <span class="count-label">Segundos</span>
       </div>
-
     </div>
+  </div>
+</section>
 
-    <p class="script" style="font-size:42px">
-      ¡Ya falta menos!
+<!-- UBICACIÓN Y MAPA -->
+
+<section class="section location" id="ubicacion">
+  <div class="container center">
+    <p class="eyebrow">Un rincón especial del mundo</p>
+    <h2 class="section-title">Nuestra ubicación</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      Una celebración inspirada en la magia y el encanto de París.
     </p>
 
+    <div class="location-card">
+      <iframe
+        class="map-frame"
+        title="Mapa de la Torre Eiffel en París"
+        src="https://maps.google.com/maps?q=Eiffel%20Tower%2C%20Paris%2C%20France&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+
+      <div class="location-details">
+        <p class="eyebrow">París · Francia</p>
+        <h3>La Torre Eiffel</h3>
+        <p>
+          Champ de Mars, 5 Avenue Anatole France,<br>
+          75007 Paris, Francia.
+        </p>
+        <p class="location-note">
+          Ubicación temática utilizada con fines demostrativos para este proyecto.
+        </p>
+        <a
+          class="map-button"
+          href="https://maps.app.goo.gl/xxqzh5EdWHnTixZGA"
+          target="_blank"
+          rel="noopener noreferrer">
+          <span>⌖</span> Abrir en Google Maps
+        </a>
+      </div>
+    </div>
   </div>
+
+  <img src="assets/mariposas.png" class="butterfly butterfly-large" style="top:8%;right:4%" alt="">
+  <img src="assets/mariposas.png" class="butterfly butterfly-small" style="bottom:7%;left:5%" alt="">
 </section>
 
-<!-- 05 EVENTO -->
+<!-- GALERÍA -->
 
-<section class="event" id="evento">
-
-  <div class="container reveal">
-
-    <p class="eyebrow">Celebremos juntos</p>
-
-    <h2 class="title">Detalles del evento</h2>
-
-    <div class="ornament">✧</div>
-
-    <div class="event-card">
-
-      <div class="event-icon">♱</div>
-
-      <h3>Ceremonia religiosa</h3>
-
-      <p>
-        Sábado 15 de mayo de 2027
-        <br>5:00 PM
-        <br>Parroquia de San José
-      </p>
-
-      <a class="map-button"
-         href="https://www.google.com/maps/search/?api=1&query=Parroquia+de+San+Jose"
-         target="_blank" rel="noopener noreferrer">
-        VER UBICACIÓN ↗
-      </a>
-
-    </div>
-
-    <div class="event-card">
-
-      <div class="event-icon">✧</div>
-
-      <h3>Recepción</h3>
-
-      <p>
-        Sábado 15 de mayo de 2027
-        <br>7:30 PM
-        <br>Salón Jardín Cristal
-        <br>Av. Constelación #240, Col. Real
-      </p>
-
-      <a class="map-button"
-         href="https://www.google.com/maps/search/?api=1&query=Salon+Jardin+Cristal+Av+Constelacion+240"
-         target="_blank" rel="noopener noreferrer">
-        VER UBICACIÓN ↗
-      </a>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- 06 GALERIA -->
-
-<section class="gallery">
-
-  <img src="assets/mariposas.png"
-       class="butterfly butterfly-large butterfly-gallery"
-       alt="" aria-hidden="true">
-
-  <div class="container reveal">
-
-    <p class="eyebrow">Pequeños momentos</p>
-
-    <h2 class="title">Mi galería</h2>
-
-    <div class="ornament">♡</div>
-
-    <p class="description">
-      Algunos recuerdos de esta etapa tan bonita.
+<section class="section gallery" id="galeria">
+  <div class="container center">
+    <p class="eyebrow">Pequeños grandes momentos</p>
+    <h2 class="section-title">Mi galería</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      Recuerdos de una etapa que siempre llevaré en el corazón.
     </p>
 
     <div class="gallery-grid">
-
-      <div class="photo-frame tall">
-        <img src="assets/galeria-1.jpg"
-             alt="Fotografía 1"
+      <div class="gallery-item">
+        <img src="assets/galeria-1.jpg" alt="Fotografía de Valentina 1"
+             onload="this.nextElementSibling.style.display='none'"
              onerror="this.style.display='none'">
-        <div class="photo-fallback">
-          ♡
-          <small>Fotografía 01</small>
-        </div>
+        <div class="photo-fallback">Fotografía 01</div>
       </div>
 
-      <div class="photo-frame">
-        <img src="assets/galeria-2.jpg"
-             alt="Fotografía 2"
+      <div class="gallery-item">
+        <img src="assets/galeria-2.jpg" alt="Fotografía de Valentina 2"
+             onload="this.nextElementSibling.style.display='none'"
              onerror="this.style.display='none'">
-        <div class="photo-fallback">
-          ♡
-          <small>Fotografía 02</small>
-        </div>
+        <div class="photo-fallback">Fotografía 02</div>
       </div>
 
-      <div class="photo-frame">
-        <img src="assets/galeria-3.jpg"
-             alt="Fotografía 3"
+      <div class="gallery-item">
+        <img src="assets/galeria-3.jpg" alt="Fotografía de Valentina 3"
+             onload="this.nextElementSibling.style.display='none'"
              onerror="this.style.display='none'">
-        <div class="photo-fallback">
-          ♡
-          <small>Fotografía 03</small>
-        </div>
+        <div class="photo-fallback">Fotografía 03</div>
       </div>
 
-      <div class="photo-frame">
-        <img src="assets/galeria-4.jpg"
-             alt="Fotografía 4"
+      <div class="gallery-item">
+        <img src="assets/galeria-4.jpg" alt="Fotografía de Valentina 4"
+             onload="this.nextElementSibling.style.display='none'"
              onerror="this.style.display='none'">
-        <div class="photo-fallback">
-          ♡
-          <small>Fotografía 04</small>
-        </div>
+        <div class="photo-fallback">Fotografía 04</div>
       </div>
 
-      <div class="photo-frame">
-        <img src="assets/galeria-5.jpg"
-             alt="Fotografía 5"
+      <div class="gallery-item">
+        <img src="assets/galeria-5.jpg" alt="Fotografía de Valentina 5"
+             onload="this.nextElementSibling.style.display='none'"
              onerror="this.style.display='none'">
-        <div class="photo-fallback">
-          ♡
-          <small>Fotografía 05</small>
-        </div>
+        <div class="photo-fallback">Fotografía 05</div>
       </div>
 
+      <div class="gallery-item">
+        <img src="assets/valentina.jpg" alt="Retrato de Valentina"
+             onload="this.nextElementSibling.style.display='none'"
+             onerror="this.style.display='none'">
+        <div class="photo-fallback">Un recuerdo especial</div>
+      </div>
     </div>
-
   </div>
 </section>
 
-<!-- 07 VESTIMENTA -->
+<!-- CÓDIGO DE VESTIMENTA -->
 
-<section class="dress">
+<section class="section dress" id="vestimenta">
+  <div class="container center">
+    <p class="eyebrow">Una noche elegante</p>
+    <h2 class="section-title">Código de vestimenta</h2>
+    <div class="divider"></div>
 
-  <div class="container reveal">
+    <div class="dress-card">
+      <h3>Formal · Etiqueta</h3>
+      <p>
+        Nos encantará compartir contigo una velada llena de elegancia.
+        Elige tu mejor atuendo y acompáñanos en esta noche tan especial.
+      </p>
 
-    <p class="eyebrow">Código de vestimenta</p>
+      <div class="color-dots">
+        <span class="color-dot dot-lavender"></span>
+        <span class="color-dot dot-purple"></span>
+        <span class="color-dot dot-wine"></span>
+        <span class="color-dot dot-silver"></span>
+      </div>
 
-    <h2 class="title">Una noche elegante</h2>
+      <p>
+        Agradecemos reservar los tonos lila y morado para la quinceañera.
+      </p>
+    </div>
+  </div>
+</section>
 
-    <div class="ornament">✧</div>
+<!-- REGALOS -->
 
-    <p class="descript
+<section class="section gifts" id="regalos">
+  <div class="container center">
+    <p class="eyebrow">Un detalle con cariño</p>
+    <h2 class="section-title">Mesa de regalos</h2>
+    <div class="divider"></div>
+
+    <div class="gift-card">
+      <h3>Tu presencia es mi mejor regalo</h3>
+      <p>
+        Si deseas tener un detalle conmigo, puedes encontrar nuestra
+        mesa de regalos en Liverpool.
+      </p>
+      <div class="gift-number">Evento #5148920</div>
+      <a href="https://www.liverpool.com.mx/" target="_blank"
+         rel="noopener noreferrer" class="action-button">
+        Consultar Liverpool
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIRMACIÓN -->
+
+<section class="section rsvp" id="confirmacion">
+  <div class="container center">
+    <p class="eyebrow">Será un placer contar contigo</p>
+    <h2 class="section-title">Confirma tu asistencia</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      Nos encantará saber que nos acompañarás.
+    </p>
+
+    <div class="rsvp-box">
+      <p>Por favor, escribe tu nombre para registrar tu confirmación.</p>
+
+      <form id="rsvpForm">
+        <input
+          type="text"
+          id="guestName"
+          placeholder="Tu nombre completo"
+          required
+          maxlength="80">
+        <button type="submit">Confirmar asistencia</button>
+      </form>
+      <p style="font-size:.62rem;margin-top:18px;opacity:.8">
+        Demostración interactiva para portafolio.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PIE -->
+
+<footer class="footer">
+  <div class="container">
+    <p class="script">Con cariño,</p>
+    <h2 class="section-title" style="font-size:2.8rem">Valentina Sofía</h2>
+    <div class="divider"></div>
+    <p>GRACIAS POR SER PARTE DE ESTE MOMENTO</p>
+    <p class="footer-brand">Una creación de Merapsia Digital</p>
+  </div>
+</footer>
+
+<!-- BOTÓN DE MÚSICA -->
+
+<audio id="backgroundMusic" src="assets/musica.mp3" loop preload="none"></audio>
+
+<button class="music-button" id="musicButton"
+        type="button" aria-label="Activar música" title="Activar o pausar música">
+  ♫
+</button>
+
+<script>
+/* CUENTA REGRESIVA */
+const eventDate = new Date("2027-05-15T17:00:00-06:00").getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = eventDate - now;
+
+  const days = document.getElementById("days");
+  const hours = document.getElementById("hours");
+  const minutes = document.getElementById("minutes");
+  const seconds = document.getElementById("seconds");
+
+  if (distance <= 0) {
+    days.textContent = "000";
+    hours.textContent = "00";
+    minutes.textContent = "00";
+    seconds.textContent = "00";
+    return;
+  }
+
+  days.textContent = String(Math.floor(distance / 86400000)).padStart(3, "0");
+  hours.textContent = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, "0");
+  minutes.textContent = String(Math.floor((distance % 3600000) / 60000)).padStart(2, "0");
+  seconds.textContent = String(Math.floor((distance % 60000) / 1000)).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* BARRA DE PROGRESO */
+function updateProgress() {
+  const scrollTop = window.scrollY;
+  const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+  document.getElementById("progress").style.width = progress + "%";
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();
+
+/* MÚSICA: REQUIERE INTERACCIÓN DEL USUARIO */
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+musicButton.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicButton.classList.add("playing");
+      musicButton.textContent = "Ⅱ";
+      musicButton.setAttribute("aria-label", "Pausar música");
+    } catch (error) {
+      alert("No se pudo reproducir la música. Comprueba que musica.mp3 esté en la carpeta assets.");
+    }
+  } else {
+    music.pause();
+    musicButton.classList.remove("playing");
+    musicButton.textContent = "♫";
+    musicButton.setAttribute("aria-label", "Activar música");
+  }
+});
+
+/* CONFIRMACIÓN DE DEMOSTRACIÓN */
+document.getElementById("rsvpForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = document.getElementById("guestName").value.trim();
+
+  if (!name) return;
+
+  alert("¡Gracias, " + name + "! Esta es una confirmación de demostración.");
+  event.target.reset();
+});
+
+/* BRILLITOS DECORATIVOS */
+const sparklePositions = [
+  [8, 18], [18, 65], [86, 24], [92, 72],
+  [72, 10], [35, 90], [12, 45], [62, 75]
+];
+
+document.querySelectorAll(".section, .hero").forEach((section) => {
+  sparklePositions.forEach(([x, y], index) => {
+    const sparkle = document.createElement("span");
+    sparkle.className = "sparkle";
+    sparkle.textContent = "✧";
+    sparkle.style.left = x + "%";
+    sparkle.style.top = y + "%";
+    sparkle.style.fontSize = (10 + (index % 3) * 5) + "px";
+    sparkle.style.animationDelay = (index * .35) + "s";
+    section.appendChild(sparkle);
+  });
+});
+
+/* MOVIMIENTO SUAVE AL ENTRAR EN PANTALLA.
+   El contenido permanece visible incluso si JavaScript no se ejecuta. */
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate-in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll(".section-title, .photo-frame, .family-card, .schedule-card, .gallery-item, .gift-card")
+    .forEach((element) => observer.observe(element));
+}
+</script>
+
+</body>
+</html>
