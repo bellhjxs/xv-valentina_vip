@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis XV Años — Valentina Sofía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-lila: #F5EEFA;
+      --lavanda: #D8B4E2;
+      --amatista: #7E4FA3;
+      --texto-oscuro: #3E2752;
+      --champagne: #E9D8A6;
+      --blanco-suave: rgba(255, 255, 255, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(180deg, #EFE4F8 0%, var(--bg-lila) 50%, #F9F4FC 100%);
+      color: var(--texto-oscuro);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 20px 12px 60px;
+      min-height: 100vh;
+    }
+
+    .invitacion-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--blanco-suave);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--champagne);
+      border-radius: 28px;
+      padding: 32px 22px;
+      box-shadow: 0 16px 40px rgba(126, 79, 163, 0.12);
+      text-align: center;
+    }
+
+    .tag-superior {
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--amatista);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .nombre-festejada {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.4rem;
+      line-height: 1.1;
+      color: var(--amatista);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    .frase {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 24px;
+      padding: 0 6px;
+    }
+
+    .divisor {
+      height: 1px;
+      width: 65%;
+      margin: 22px auto;
+      background: linear-gradient(90deg, transparent, var(--champagne), var(--lavanda), var(--champagne), transparent);
+    }
+
+    .seccion-titulo {
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--amatista);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .bloque-info {
+      background: rgba(216, 180, 226, 0.18);
+      border: 1px solid rgba(126, 79, 163, 0.16);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0 22px;
+    }
+
+    .time-box {
+      background: #ffffff;
+      border: 1.5px solid var(--lavanda);
+      border-radius: 14px;
+      padding: 10px 4px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--amatista);
+    }
+
+    .time-box small {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--texto-oscuro);
+    }
+
+    .botones {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: block;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-principal {
+      background: var(--amatista);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(126, 79, 163, 0.25);
+    }
+
+    .btn-secundario {
+      background: #ffffff;
+      color: var(--amatista);
+      border: 1.5px solid var(--amatista);
+    }
+
+    .regalos-detalle {
+      display: none;
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px dashed var(--amatista);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .regalos-detalle.activa {
+      display: block;
+    }
+
+    .firma-brand {
+      margin-top: 26px;
+      font-size: 0.75rem;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="invitacion-card">
+    <p class="tag-superior">Mis XV Años ✨</p>
+    <h1 class="nombre-festejada">Valentina Sofía</h1>
+    <p class="frase">“Hay momentos que se quedan guardados para siempre... y hoy comienza una nueva etapa llena de sueños.”</p>
+
+    <div class="divisor"></div>
+
+    <p class="seccion-titulo">Con la bendición de mis papás</p>
+    <div class="bloque-info">
+      <p>Patricia García &amp; Roberto Mendoza</p>
+      <div class="divisor" style="margin: 10px auto; width: 40%;"></div>
+      <p class="seccion-titulo" style="margin-bottom: 4px;">Padrinos de honor</p>
+      <p>Mariana Torres &amp; Carlos Herrera</p>
+    </div>
+
+    <p class="seccion-titulo">Faltan</p>
+    <div class="countdown" aria-label="Cuenta regresiva">
+      <div class="time-box"><span id="dias">00</span><small>Días</small></div>
+      <div class="time-box"><span id="horas">00</span><small>Horas</small></div>
+      <div class="time-box"><span id="minutos">00</span><small>Min</small></div>
+      <div class="time-box"><span id="segundos">00</span><small>Seg</small></div>
+    </div>
+
+    <p class="seccion-titulo">Fecha, Lugar y Vestimenta</p>
+    <div class="bloque-info">
+      <p><strong>Sábado 15 de mayo de 2027</strong></p>
+      <p style="margin-top: 8px;">🕊️ <strong>Ceremonia:</strong> 5:00 PM · Parroquia de San José</p>
+      <p style="margin-top: 6px;">🥂 <strong>Recepción:</strong> 7:30 PM · Salón Jardín Cristal<br><small>Av. Constelación #240, Col. Real</small></p>
+      <p style="margin-top: 8px;">👗 <strong>Vestimenta:</strong> Formal / Etiqueta<br><small>(Lila y morado reservados para la festejada)</small></p>
+    </div>
+
+    <div class="botones">
+      <a
+        id="btn-rsvp"
+        class="btn btn-principal"
+        href="https://wa.me/5210000000000?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20A%C3%B1os%20de%20Valentina%20Sof%C3%ADa%20%F0%9F%92%9C%E2%9C%A8"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Confirmar asistencia 💜
+      </a>
+
+      <button type="button" class="btn btn-secundario" id="btn-regalos">
+        Mesa de regalos 🎁
+      </button>
+    </div>
+
+    <div class="regalos-detalle" id="caja-regalos">
+      <p><strong>Liverpool:</strong> Evento #5148920</p>
+      <p style="margin-top: 6px;"><strong>Lluvia de sobres:</strong> El día del evento habrá buzón especial ✨</p>
+    </div>
+
+    <p class="firma-brand">Diseñado por Merapsia Digital · @merapsia</p>
+  </main>
+
+  <script>
+    const fechaEvento = new Date("2027-05-15T17:00:00").getTime();
+
+    function actualizarCuenta() {
+      const ahora = new Date().getTime();
+      const diferencia = fechaEvento - ahora;
+
+      if (diferencia <= 0) {
+        document.getElementById("dias").textContent = "00";
+        document.getElementById("horas").textContent = "00";
+        document.getElementById("minutos").textContent = "00";
+        document.getElementById("segundos").textContent = "00";
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+      const segundos = Math.floor((diferencia / 1000) % 60);
+
+      document.getElementById("dias").textContent = String(dias).padStart(2, "0");
+      document.getElementById("horas").textContent = String(horas).padStart(2, "0");
+      document.getElementById("minutos").textContent = String(minutos).padStart(2, "0");
+      document.getElementById("segundos").textContent = String(segundos).padStart(2, "0");
+    }
+
+    actualizarCuenta();
+    setInterval(actualizarCuenta, 1000);
+
+    const btnRegalos = document.getElementById("btn-regalos");
+    const cajaRegalos = document.getElementById("caja-regalos");
+
+    btnRegalos.addEventListener("click", () => {
+      cajaRegalos.classList.toggle("activa");
+    });
+  </script>
+</body>
+</html>
