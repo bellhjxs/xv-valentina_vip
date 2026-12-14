@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee5f8">
+<title>Mis XV Años | Valentina Sofía</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --lavender: #e9def5;
+  --light: #f8f3fc;
+  --purple: #8c65b0;
+  --deep: #593879;
+  --dark: #38234e;
+  --silver: #c9badb;
+  --white: #fff;
+  --gold: #e5d7bc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--dark);
+  background: var(--light);
+  overflow-x: hidden;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--purple);
+  color: white;
+}
+
+/* PROGRESS BAR */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg,#bda0d9,#75509b,#e3d5f1);
+  z-index: 9999;
+  box-shadow: 0 0 12px #b99bdb;
+}
+
+/* BACKGROUND */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 20%,#e6d7f6 0,transparent 35%),
+    radial-gradient(circle at 85% 70%,#e5d7f0 0,transparent 40%),
+    linear-gradient(135deg,#faf6fd,#eee4f7,#f8f2fc);
+}
+
+/* PARTICLES */
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 7px 2px #c9a9e9;
+  animation: twinkle var(--duration) infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: .15; transform: scale(.5); }
+  50% { opacity: 1; transform: scale(1.7); }
+}
+
+/* BUTTERFLIES */
+
+.butterfly {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px #8061a477);
+  animation: butterflyFloat 7s ease-in-out infinite;
+  z-index: 2;
+}
+
+.butterfly svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.butterfly path {
+  transform-origin: center;
+}
+
+@keyframes butterflyFloat {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-22px) rotate(9deg); }
+}
+
+.butterfly.one {
+  top: 13%;
+  right: -5px;
+}
+
+.butterfly.two {
+  top: 56%;
+  left: -18px;
+  width: 65px;
+  animation-delay: -3s;
+}
+
+.butterfly.three {
+  bottom: 10%;
+  right: 2%;
+  width: 75px;
+  animation-delay: -5s;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  position: relative;
+  padding: 85px 22px;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px,8vw,49px);
+  font-weight: 400;
+  color: var(--deep);
+  margin: 13px 0 20px;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--purple);
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto;
+  color: #aa8bc6;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#ad91c6);
+}
+
+.ornament::after {
+  background: linear-gradient(90deg,#ad91c6,transparent);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 20px;
+  background:
+    radial-gradient(ellipse at center,#ffffffbb 0%,transparent 65%),
+    linear-gradient(155deg,#e9def5,#d8c4eb,#f7f0fc);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid #ffffffaa;
+  border-radius: 220px 220px 12px 12px;
+  outline: 1px solid #bda5d3;
+  outline-offset: 5px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  width: 100%;
+  max-width: 550px;
+}
+
+.hero-top {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--deep);
+  text-transform: uppercase;
+}
+
+.hero-number {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(100px,30vw,165px);
+  line-height: 1;
+  font-weight: 400;
+  color: #9874b7;
+  text-shadow: 0 5px 20px #9671b533;
+}
+
+.hero-name {
+  font-family: 'Great Vibes',cursive;
+  font-size: clamp(55px,13vw,88px);
+  line-height: 1.15;
+  color: #704994;
+  text-shadow: 0 3px 18px #fff;
+}
+
+.hero-subtitle {
+  margin-top: 15px;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 21px;
+  letter-spacing: 3px;
+  color: var(--deep);
+}
+
+.hero-date {
+  margin-top: 25px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #795b91;
+}
+
+.discover {
+  display: inline-block;
+  margin-top: 43px;
+  padding: 15px 30px;
+  color: white;
+  background: linear-gradient(120deg,#a98ac9,#775098,#a98ac9);
+  background-size: 200%;
+  border: 1px solid #fff9;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 8px 25px #75509855;
+  transition: .4s;
+}
+
+.discover:hover {
+  background-position: right;
+  transform: translateY(-4px);
+}
+
+/* INTRO */
+
+.intro {
+  background: linear-gradient(180deg,#f9f5fc,#eee5f6);
+}
+
+.intro-text {
+  max-width: 480px;
+  margin: 20px auto;
+  line-height: 2;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 21px;
+  color: #685178;
+}
+
+/* PHOTO PLACEHOLDERS */
+
+.photo-frame {
+  position: relative;
+  margin: 35px auto;
+  padding: 10px;
+  max-width: 380px;
+  background: linear-gradient(135deg,#fff,#dfcce9,#fff);
+  box-shadow: 0 12px 35px #75509822;
+  border: 1px solid #cdb8df;
+}
+
+.photo-placeholder {
+  min-height: 390px;
+  background:
+    radial-gradient(circle at 50% 30%,#fff9,transparent 45%),
+    linear-gradient(145deg,#e5d8ef,#c7afd9,#e9dff2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #765692;
+  gap: 12px;
+  padding: 20px;
+}
+
+.photo-placeholder .photo-icon {
+  font-size: 35px;
+  opacity: .7;
+}
+
+.photo-placeholder span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.photo-placeholder small {
+  font-size: 10px;
+  opacity: .7;
+}
+
+/* FAMILY */
+
+.family {
+  background: linear-gradient(145deg,#e8ddf2,#f9f5fc);
+}
+
+.family-card {
+  padding: 30px 18px;
+  margin-top: 30px;
+  background: #ffffff91;
+  border: 1px solid #d5c2e4;
+  border-radius: 3px;
+  box-shadow: 0 10px 30px #684c8020;
+}
+
+.family-label {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 24px;
+  color: var(--purple);
+  margin-bottom: 10px;
+}
+
+.family-names {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+  background:
+    radial-gradient(circle at center,#fff9,transparent 65%),
+    linear-gradient(135deg,#cdb7e2,#e8ddf2,#cdb7e2);
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 9px;
+  margin: 35px auto;
+  max-width: 490px;
+}
+
+.time-box {
+  padding: 18px 4px;
+  background: #ffffffa8;
+  border: 1px solid #ffffff;
+  box-shadow: 0 6px 20px #73518f20;
+}
+
+.time-box span {
+  display: block;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(28px,7vw,43px);
+  color: var(--deep);
+}
+
+.time-box small {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 8px;
+}
+
+/* EVENT */
+
+.event {
+  background: linear-gradient(180deg,#faf7fc,#eee4f6);
+}
+
+.event-card {
+  position: relative;
+  padding: 30px 20px;
+  margin: 22px auto;
+  background: #fff;
+  border: 1px solid #d8c4e7;
+  box-shadow: 0 10px 30px #6f4a8c20;
+}
+
+.event-icon {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.event-card h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--purple);
+}
+
+.event-card p {
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.event-card a {
+  display: inline-block;
+  margin-top: 17px;
+  color: var(--purple);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border-bottom: 1px solid;
+  padding-bottom: 3px;
+}
+
+/* GALLERY */
+
+.gallery {
+  background: linear-gradient(145deg,#eee4f6,#faf6fc);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.gallery-grid .photo-frame {
+  width: 100%;
+  margin: 0;
+  padding: 6px;
+}
+
+.gallery-grid .photo-placeholder {
+  min-height: 210px;
+}
+
+.gallery-grid .tall {
+  grid-row: span 2;
+}
+
+.gallery-grid .tall .photo-placeholder {
+  min-height: 445px;
+}
+
+/* DRESS CODE */
+
+.dress {
+  background: linear-gradient(180deg,#faf7fc,#e6d9f1);
+}
+
+.dress-swatch {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.swatch {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 3px 10px #4b315722;
+}
+
+/* GIFTS */
+
+.gifts {
+  background: linear-gradient(135deg,#e6d9f1,#f9f5fc);
+}
+
+.gift-button {
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(120deg,#a88ac6,#79529b);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 50px;
+  letter-spacing: 1px;
+  margin-top: 20px;
+  box-shadow: 0 8px 20px #75509844;
+}
+
+.gift-details {
+  display: none;
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 25px;
+  background: white;
+  border: 1px solid #d2bce3;
+  line-height: 2;
+  font-size: 13px;
+}
+
+.gift-details.active {
+  display: block;
+  animation: appear .5s ease;
+}
+
+/* RSVP */
+
+.rsvp {
+  background:
+    radial-gradient(ellipse at center,#ffffff99,transparent 70%),
+    linear-gradient(145deg,#d9c6ea,#eee4f6);
+}
+
+.rsvp-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 17px 35px;
+  border-radius: 50px;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(120deg,#a68ac5,#69438c);
+  box-shadow: 0 8px 25px #60417f55;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.rsvp-button:hover {
+  transform: translateY(-4px);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 65px 20px;
+  text-align: center;
+  background: #593879;
+  color: white;
+}
+
+footer .script {
+  color: #e5d5f1;
+  font-size: 48px;
+}
+
+footer p {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+/* MUSIC */
+
+.music-button {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#a68ac5,#755098);
+  color: white;
+  font-size: 19px;
+  box-shadow: 0 5px 20px #68458c55;
+  cursor: pointer;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:390px) {
+  section { padding: 70px 17px; }
+  .countdown { gap: 5px; }
+  .time-box { padding: 13px 2px; }
+  .gallery-grid .photo-placeholder { min-height: 170px; }
+  .gallery-grid .tall .photo-placeholder { min-height: 365px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+<div id="particles"></div>
+
+<!-- BUTTERFLY SVG DECORATION -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff"/>
+    <stop offset="35%" stop-color="#e9d9f8"/>
+    <stop offset="70%" stop-color="#a981c9"/>
+    <stop offset="100%" stop-color="#70448e"/>
+  </linearGradient>
+  <linearGradient id="wing2" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="50%" stop-color="#d9c0ef"/>
+    <stop offset="100%" stop-color="#9870b7"/>
+  </linearGradient>
+</defs>
+</svg>
+
+<div class="butterfly one">
+<svg viewBox="0 0 100 100">
+  <path d="M49 49 C30 5 3 10 10 43 C15 66 35 62 49 52" fill="url(#wing)" stroke="#fff" stroke-width="1.2"/>
+  <path d="M51 49 C70 5 97 10 90 43 C85 66 65 62 51 52" fill="url(#wing)" stroke="#fff" stroke-width="1.2"/>
+  <path d="M49 51 C25 52 23 91 43 85 C49 81 50 65 50 52" fill="url(#wing2)" stroke="#fff"/>
+  <path d="M51 51 C75 52 77 91 57 85 C51 81 50 65 50 52" fill="url(#wing2)" stroke="#fff"/>
+  <path d="M50 35 Q44 16 35 13 M50 35 Q56 16 65 13" fill="none" stroke="#805c9c" stroke-width="1"/>
+  <ellipse cx="50" cy="54" rx="2.5" ry="17" fill="#79549a"/>
+  <circle cx="50" cy="35" r="3" fill="#d9c2ef"/>
+  <path d="M20 30 Q30 40 40 43 M80 30 Q70 40 60 43" fill="none" stroke="#fff" opacity=".7"/>
+</svg>
+</div>
+
+<div class="butterfly two">
+<svg viewBox="0 0 100 100">
+  <path d="M49 49 C30 5 3 10 10 43 C15 66 35 62 49 52" fill="url(#wing)" stroke="#fff"/>
+  <path d="M51 49 C70 5 97 10 90 43 C85 66 65 62 51 52" fill="url(#wing)" stroke="#fff"/>
+  <path d="M49 51 C25 52 23 91 43 85 C49 81 50 65 50 52" fill="url(#wing2)" stroke="#fff"/>
+  <path d="M51 51 C75 52 77 91 57 85 C51 81 50 65 50 52" fill="url(#wing2)" stroke="#fff"/>
+  <ellipse cx="50" cy="54" rx="2.5" ry="17" fill="#79549a"/>
+</svg>
+</div>
+
+<div class="butterfly three">
+<svg viewBox="0 0 100 100">
+  <path d="M49 49 C30 5 3 10 10 43 C15 66 35 62 49 52" fill="url(#wing)" stroke="#fff"/>
+  <path d="M51 49 C70 5 97 10 90 43 C85 66 65 62 51 52" fill="url(#wing)" stroke="#fff"/>
+  <path d="M49 51 C25 52 23 91 43 85 C49 81 50 65 50 52" fill="url(#wing2)" stroke="#fff"/>
+  <path d="M51 51 C75 52 77 91 57 85 C51 81 50 65 50 52" fill="url(#wing2)" stroke="#fff"/>
+  <ellipse cx="50" cy="54" rx="2.5" ry="17" fill="#79549a"/>
+</svg>
+</div>
+
+<!-- AUDIO -->
+<audio id="backgroundMusic" loop preload="none">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" id="musicButton" aria-label="Activar música">♫</button>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <p class="hero-top">Una noche para recordar</p>
+    <div class="ornament">✧</div>
+    <p class="hero-number">XV</p>
+    <h1 class="hero-name">Valentina Sofía</h1>
+    <p class="hero-subtitle">MIS QUINCE AÑOS</p>
+    <div class="ornament">❀</div>
+    <p class="hero-date">15 · MAYO · 2027</p>
+    <a href="#bienvenida" class="discover">Descubrir invitación ✧</a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="bienvenida">
+  <div class="container reveal">
+    <p class="eyebrow">Un día muy especial</p>
+    <h2 class="section-title">Una noche mágica</h2>
+    <div class="ornament">✧</div>
+
+    <p class="intro-text">
+      Hay momentos que se quedan guardados para siempre.
+      Hoy comienza una nueva etapa llena de ilusiones,
+      sueños y recuerdos por crear.
+      Me encantaría compartir esta noche tan especial contigo.
+    </p>
+
+    <div class="photo-frame">
+      <div class="photo-placeholder">
+        <span class="photo-icon">♡</span>
+        <span>Tu fotografía aquí</span>
+        <small>Fotografía principal de Valentina</small>
+      </div>
+    </div>
+
+    <p class="script" style="font-size:43px">Con cariño, Valentina</p>
+  </div>
+</section>
+
+<!-- FAMILY -->
+<section class="family">
+  <div class="container reveal">
+    <p class="eyebrow">Con la bendición de</p>
+    <h2 class="section-title">Mi familia</h2>
+
+    <div class="family-card">
+      <p class="family-label">Mis papás</p>
+      <p class="family-names">Patricia García<br>&<br>Roberto Mendoza</p>
+
+      <div class="ornament">❀</div>
+
+      <p class="family-label">Mis padrinos de honor</p>
+      <p class="family-names">Mariana Torres<br>&<br>Carlos Herrera</p>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section">
+  <div class="container reveal">
+    <p class="eyebrow">La espera está por terminar</p>
+    <h2 class="section-title">Cuenta regresiva</h2>
+    <p class="intro-text">Cada segundo nos acerca a una noche inolvidable.</p>
+
+    <div class="countdown">
+      <div class="time-box">
+        <span id="dias">00</span>
+        <small>Días</small>
+      </div>
+      <div class="time-box">
+        <span id="horas">00</span>
+        <small>Horas</small>
+      </div>
+      <div class="time-box">
+        <span id="minutos">00</span>
+        <small>Minutos</small>
+      </div>
+      <div class="time-box">
+        <span id="segundos">00</span>
+        <small>Segundos</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENT -->
+<section class="event">
+  <div class="container reveal">
+    <p class="eyebrow">Celebremos juntos</p>
+    <h2 class="section-title">Detalles del evento</h2>
+
+    <div class="event-card">
+      <div class="event-icon">🕊️</div>
+      <h3>Ceremonia religiosa</h3>
+      <p>
+        Sábado 15 de mayo de 2027<br>
+        5:00 PM<br>
+        Parroquia de San José
+      </p>
+    </div>
+
+    <div class="event-card">
+      <div class="event-icon">✧</div>
+      <h3>Recepción</h3>
+      <p>
+        7:30 PM<br>
+        Salón Jardín Cristal<br>
+        Av. Constelación #240, Col. Real
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="container reveal">
+    <p class="eyebrow">Pequeños momentos</p>
+    <h2 class="section-title">Mi galería</h2>
+    <div class="ornament">♡</div>
+
+    <div class="gallery-grid">
+      <div class="photo-frame tall">
+        <div class="photo-placeholder">
+          <span class="photo-icon">♡</span>
+          <span>Fotografía 01</span>
+        </div>
+      </div>
+
+      <div class="photo-frame">
+        <div class="photo-placeholder">
+          <span class="photo-icon">♡</span>
+          <span>Fotografía 02</span>
+        </div>
+      </div>
+
+      <div class="photo-frame">
+        <div class="photo-placeholder">
+          <span class="photo-icon">♡</span>
+          <span>Fotografía 03</span>
+        </div>
+      </div>
+
+      <div class="photo-frame">
+        <div class="photo-placeholder">
+          <span class="photo-icon">♡</span>
+          <span>Fotografía 04</span>
+        </div>
+      </div>
+
+      <div class="photo-frame">
+        <div class="photo-placeholder">
+          <span class="photo-icon">♡</span>
+          <span>Fotografía 05</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRESS CODE -->
+<section class="dress">
+  <div class="container reveal">
+    <p class="eyebrow">Código de vestimenta</p>
+    <h2 class="section-title">Una noche elegante</h2>
+
+    <p class="intro-text">
+      Vestimenta formal / etiqueta.
+      Los tonos lila y morado están reservados para la festejada.
+    </p>
+
+    <div class="dress-swatch">
+      <div class="swatch" style="background:#e8d9f5"></div>
+      <div class="swatch" style="background:#c9addf"></div>
+      <div class="swatch" style="background:#9670b8"></div>
+      <div class="swatch" style="background:#684583"></div>
+    </div>
+
+    <p class="eyebrow">¡Gracias por acompañarme!</p>
+  </div>
+</section>
+
+<!-- GIFTS -->
+<section class="gifts">
+  <div class="container reveal">
+    <p class="eyebrow">Un detalle especial</p>
+    <h2 class="section-title">Mesa de regalos</h2>
+
+    <p class="intro-text">
+      Tu presencia es mi mejor regalo,
+      pero si deseas tener un detalle conmigo,
+      aquí encontrarás algunas opciones.
+    </p>
+
+    <button class="gift-button" id="giftButton">
+      Ver mesa de regalos ♡
+    </button>
+
+    <div class="gift-details" id="giftDetails">
+      <p><strong>Liverpool</strong></p>
+      <p>Evento #5148920</p>
+      <div class="ornament">✧</div>
+      <p><strong>Lluvia de sobres</strong></p>
+      <p>El día del evento habrá un buzón especial.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp">
+  <div class="container reveal">
+    <p class="
